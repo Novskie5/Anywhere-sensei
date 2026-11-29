@@ -79,7 +79,7 @@ UIはどちらの画面も、テーマアセット (`UITheme`) をもとにエ�
 - **PUNコールバックの罠**: `MonoBehaviourPunCallbacks` を継承したクラスが `override` なしで独自の `OnEnable`/`OnDisable` を定義すると、PUNのコールバック登録自体が黙って上書きされ、接続は成功しているのに `OnJoinedRoom` などが一切発火しなくなる。原因特定にIL2CPPビルドキャッシュ破損を疑うなど遠回りしたが、最終的にコード側の問題と判明。
 - **同じ部屋名なのに会えない**: Photonのリージョンを自動にしていると端末ごとに一番Pingの近いサーバーを選ぶため、PCは `jp`、スマホは `rue`(ロシア東部)のように分かれ、同じ部屋名でも別々の部屋に入っていた。リージョンを固定して解決。
 - **1秒ごとのカクつき**: Webカメラを1280幅で取り込むと、約1秒周期でトラッキングが止まりカメラのLEDが点滅した。フレームレート上限なしで読み取りが詰まっていたのが原因で、取り込み幅を640に下げ、`targetFrameRate` を60に固定して解消。
-- **AnimatorとFaceSyncの競合**: ジェスチャー用のAnimator Controllerを追加したら、首が一切動かなくなった（表情は正常）。HumanoidのAnimatorは毎フレーム全ボーンをマッスル値から書き戻すため、`Update()`で`Transform.localRotation`に書いた頭部回転が上書きされていた。Avatar Maskで首を外してもAnimatorが首を管理すること自体は変わらず、解決しない。入力値と描画直前のボーンの実値をログで比較して原因を特定し、IK Passを有効にしたうえで`OnAnimatorIK()`内から`Animator.SetBoneLocalRotation()`で書き込む方式に変更した。ジェスチャーはAvatar Mask付きの別レイヤーで腕・手・指だけに適用している。
+- **AnimatorとFaceSyncの競合**: ジェスチャー用のAnimator Controllerを追加したら、首が一切動かなくなった（表情は正常）。HumanoidのAnimatorは毎フレーム全ボーンをマッスル値から書き戻すため、`Update()`で`Transform.localRotation`に書いた頭部回転が上書きされていた。Avatar Maskで首を外してもAnimatorが首を管理すること自体は変わらず、解決しない。入力値と描画直前のボーンの実値をログで比較して原因を特定し、IK Passを有効にしたうえで`OnAnimatorIK()`内から`Animator.SetBoneLocalRotation()`で書き込む方式に変更した。ジェスチャーはAvatar Mask付きの別レイヤーで頭以外に適用。
 
 ## 技術スタック
 
