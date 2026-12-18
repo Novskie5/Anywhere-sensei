@@ -117,3 +117,7 @@ InitTestScene*.unity*
 
 # Build leftover
 /TempAssembly.dll
+
+# Photon AppIDs (local only)
+Assets/Photon/PhotonUnityNetworking/Resources/PhotonServerSettings.asset
+Assets/Photon/PhotonUnityNetworking/Resources/PhotonServerSettings.asset.meta
